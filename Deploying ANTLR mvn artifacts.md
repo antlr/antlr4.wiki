@@ -15,3 +15,22 @@ wow.  okay, by typing mvn compile, I was able to get the tool to build after I s
     <version>4.3</version>
     <packaging>pom</packaging>
 ```
+
+this seems to create jars but I'm not sure where.
+
+```bash
+mvn package -Dmaven.test.skip=true
+```
+
+it looks like a created 4.3 jars when in fact they wanted to use the 4.3 from maven central. hmm...
+
+```
+maniac:;33mmaster:~/antlr/code/antlr4 $ -name '*.jar'|grep antlr4
+./antlr4-maven-plugin/target/antlr4-maven-plugin-4.3.jar
+./dist/antlr4-4.5-complete.jar
+./dist/antlr4-4.5.jar
+./out/Annotations/antlr4-annotations-4.3-sources.jar
+./runtime/Java/target/antlr4-runtime-4.3.jar
+./runtime/JavaAnnotations/target/antlr4-annotations-4.3.jar
+./tool/target/antlr4-4.3.jar
+```
