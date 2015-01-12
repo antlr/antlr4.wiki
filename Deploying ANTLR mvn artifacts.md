@@ -34,3 +34,5 @@ maniac:;33mmaster:~/antlr/code/antlr4 $ -name '*.jar'|grep antlr4
 ./runtime/JavaAnnotations/target/antlr4-annotations-4.3.jar
 ./tool/target/antlr4-4.3.jar
 ```
+
+ok, mvn install works.  it looks like it creates the appropriate 4.5 jars now that I'm using the correct versions in pom.xml. I have created branch freshen-maven.
