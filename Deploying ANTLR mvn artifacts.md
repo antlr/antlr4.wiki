@@ -83,16 +83,49 @@ $ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
 
 # Deploy snapshot
 
-Any version with -SNAPSHOT in it is not a stable release.
+Any version with -SNAPSHOT in it is not a stable release. 
+
+First we need to set up authentication in `~/.m2/settings.xml`.  It should minimally have the following:
 
 ```bash
+$ vi settings.xml
+<settings>
+  <servers>
+    <server>
+      <id>ossrh</id> <!-- this is the repository id you must use for the deploy -->
+      <username>parrt</username>
+      <password>####</password>
+    </server>
+  </servers>
+</settings>
+```
+
+```bash
+# must correspond to <id>ossrh</id> in settings.xml
 $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
+                       -DrepositoryId=ossrh \
                        -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
                        -DgroupId=org.antlr \
                        -DartifactId=antlr4-master \
                        -Dversion=4.5-SNAPSHOT \
                        -Dpackaging=jar \
                        -DgeneratePom=false
+...
+Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
+```
+
+Holy crap! It worked! Do it for the runtime now:
+
+```bash
+$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
+                       -DrepositoryId=ossrh \
+                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
+                       -DgroupId=org.antlr \
+                       -DartifactId=antlr4-runtime \
+                       -Dversion=4.5-SNAPSHOT \
+                       -Dpackaging=jar \
+                       -DgeneratePom=false
+...
 ```
 
 # Old crap
