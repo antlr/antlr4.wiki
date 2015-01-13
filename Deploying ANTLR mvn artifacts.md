@@ -36,3 +36,36 @@ maniac:;33mmaster:~/antlr/code/antlr4 $ -name '*.jar'|grep antlr4
 ```
 
 ok, mvn install works.  it looks like it creates the appropriate 4.5 jars now that I'm using the correct versions in pom.xml. I have created branch freshen-maven.
+
+Ok, during development you set the version to 4.5-SNAPSHOT and you can keep deploying that all you want to get the latest and greatest to people out on the web. change it to 4.5 when you want to do a full release. Here are the pom.xml files to change:
+
+```bash
+$ find . -name pom.xml
+./antlr4-maven-plugin/pom.xml
+./pom.xml
+./runtime/Java/pom.xml
+./runtime/JavaAnnotations/pom.xml
+./tool/pom.xml
+```
+
+E.g., `version>4.5-SNAPSHOT</version>`
+
+The other thing to keep in mind is that ANTLR needs to build itself in the previous version. at this time only 4.3 is at maven central and so it's easiest just to manually specify that. Look for dependencies like this:
+
+
+```xml
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-runtime</artifactId>
+            <version>4.3</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-annotations</artifactId>
+            <version>4.3</version>
+            <scope>compile</scope>
+        </dependency>
+```
+
+ mvn install -Dmaven.test.skip=true
