@@ -64,6 +64,102 @@ $ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
 └── maven-metadata-local.xml.sha1
 ```
 
+
+Ok, everything looks okay. After doing the `./bild.py install` and the above maven manual installs, I see:
+
+```bash
+$ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
+├── 4.5-SNAPSHOT
+│   ├── _maven.repositories
+│   ├── antlr4-4.5-SNAPSHOT.pom
+│   ├── antlr4-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
+/Users/parrt/.m2/repository/org/antlr/antlr4-master
+├── 4.5-SNAPSHOT
+│   ├── _maven.repositories
+│   ├── antlr4-master-4.5-SNAPSHOT.pom
+│   └── maven-metadata-local.xml
+└── maven-metadata-local.xml
+/Users/parrt/.m2/repository/org/antlr/antlr4-runtime
+├── 4.5-SNAPSHOT
+│   ├── _maven.repositories
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
+```
+
+# Deploy snapshot
+
+Any version with -SNAPSHOT in it is not a stable release. 
+
+First we need to set up authentication in `~/.m2/settings.xml`.  It should minimally have the following:
+
+```bash
+$ vi settings.xml
+<settings>
+  <servers>
+    <server>
+      <id>ossrh</id> <!-- this is the repository id you must use for the deploy -->
+      <username>parrt</username>
+      <password>####</password>
+    </server>
+  </servers>
+</settings>
+```
+
+```bash
+# must correspond to <id>ossrh</id> in settings.xml
+$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
+                       -DrepositoryId=ossrh \
+                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
+                       -DgroupId=org.antlr \
+                       -DartifactId=antlr4-master \
+                       -Dversion=4.5-SNAPSHOT \
+                       -Dpackaging=jar \
+                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -DgeneratePom=false
+...
+Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
+```
+
+Holy crap! It worked! Do it for the runtime now:
+
+```bash
+$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
+                       -DrepositoryId=ossrh \
+                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
+                       -DgroupId=org.antlr \
+                       -DartifactId=antlr4-runtime \
+                       -Dversion=4.5-SNAPSHOT \
+                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -Dpackaging=jar \
+                       -DgeneratePom=false
+...
+Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-20150113.015947-1.jar (372 KB at 357.5 KB/sec)
+...
+```
+
+Wow. It stick stuff here:
+
+```
+https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/
+https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/
+```
+
+# Manual (non bild.py) install to .m2
+
 Ok, so I will stick with the dist dir.
 
 ```bash
@@ -153,98 +249,6 @@ $ mvn install:install-file \
 [INFO] Finished at: Mon Jan 12 20:17:12 PST 2015
 [INFO] Final Memory: 7M/20M
 [INFO] ------------------------------------------------------------------------
-```
-
-Ok, everything looks okay. After doing the `./bild.py install` and the above maven manual installs, I see:
-
-```bash
-$ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-4.5-SNAPSHOT.pom
-│   ├── antlr4-4.5-SNAPSHOT.pom.md5
-│   ├── antlr4-4.5-SNAPSHOT.pom.sha1
-│   ├── maven-metadata-local.xml
-│   ├── maven-metadata-local.xml.md5
-│   └── maven-metadata-local.xml.sha1
-├── maven-metadata-local.xml
-├── maven-metadata-local.xml.md5
-└── maven-metadata-local.xml.sha1
-/Users/parrt/.m2/repository/org/antlr/antlr4-master
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-master-4.5-SNAPSHOT.pom
-│   └── maven-metadata-local.xml
-└── maven-metadata-local.xml
-/Users/parrt/.m2/repository/org/antlr/antlr4-runtime
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.md5
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.sha1
-│   ├── maven-metadata-local.xml
-│   ├── maven-metadata-local.xml.md5
-│   └── maven-metadata-local.xml.sha1
-├── maven-metadata-local.xml
-├── maven-metadata-local.xml.md5
-└── maven-metadata-local.xml.sha1
-```
-
-# Deploy snapshot
-
-Any version with -SNAPSHOT in it is not a stable release. 
-
-First we need to set up authentication in `~/.m2/settings.xml`.  It should minimally have the following:
-
-```bash
-$ vi settings.xml
-<settings>
-  <servers>
-    <server>
-      <id>ossrh</id> <!-- this is the repository id you must use for the deploy -->
-      <username>parrt</username>
-      <password>####</password>
-    </server>
-  </servers>
-</settings>
-```
-
-```bash
-# must correspond to <id>ossrh</id> in settings.xml
-$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
-                       -DrepositoryId=ossrh \
-                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
-                       -DgroupId=org.antlr \
-                       -DartifactId=antlr4-master \
-                       -Dversion=4.5-SNAPSHOT \
-                       -Dpackaging=jar \
-                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml
-                       -DgeneratePom=false
-...
-Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
-```
-
-Holy crap! It worked! Do it for the runtime now:
-
-```bash
-$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
-                       -DrepositoryId=ossrh \
-                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
-                       -DgroupId=org.antlr \
-                       -DartifactId=antlr4-runtime \
-                       -Dversion=4.5-SNAPSHOT \
-                       -Dpackaging=jar \
-                       -DgeneratePom=false
-...
-Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-20150113.015947-1.jar (372 KB at 357.5 KB/sec)
-...
-```
-
-Wow. It stick stuff here:
-
-```
-https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/
-https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/
 ```
 
 # Old crap
