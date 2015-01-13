@@ -48,71 +48,122 @@ $ cd /tmp
 $ mvn install:install-file \
  -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
  -Dversion=4.5-SNAPSHOT \
- -DgeneratePom=false \
+ -DgeneratePom=true \
  -DgroupId=org.antlr \
  -DartifactId=antlr4-master \
  -Dpackaging=jar
 [INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ANTLR 4
+[INFO] ANTLR 4 Runtime Annotations
+[INFO] ANTLR 4 Runtime
+[INFO] ANTLR 4 Tool
+[INFO] ANTLR 4 Maven plugin
 [INFO]                                                                         
 [INFO] ------------------------------------------------------------------------
-[INFO] Building ANTLR 4 Maven plugin 4.5
+[INFO] Building ANTLR 4 4.5-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 [INFO] 
-[INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ antlr4-maven-plugin ---
+[INFO] --- maven-install-plugin:2.3.1:install-file (default-cli) @ antlr4-master ---
 [INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar
+[INFO] Installing /var/folders/kg/rssn5crj5630ncbrjfgw8w_80000gn/T/mvninstall1942532678594453416.pom to /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] ANTLR 4 ........................................... SUCCESS [0.219s]
+[INFO] ANTLR 4 Runtime Annotations ....................... SKIPPED
+[INFO] ANTLR 4 Runtime ................................... SKIPPED
+[INFO] ANTLR 4 Tool ...................................... SKIPPED
+[INFO] ANTLR 4 Maven plugin .............................. SKIPPED
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time: 0.744 s
-[INFO] Finished at: 2015-01-12T17:16:18-08:00
-[INFO] Final Memory: 10M/368M
+[INFO] Total time: 0.959s
+[INFO] Finished at: Mon Jan 12 20:15:31 PST 2015
+[INFO] Final Memory: 7M/20M
 [INFO] ------------------------------------------------------------------------
-$ diff /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar dist/antlr4-4.5-SNAPSHOT.jar
 $ 
 ```
 
 That seems to work and without using a pom file. (I jumped up to the `tmp` dir notice).  Ok, now for the runtime:
 
 ```bash
-mvn install:install-file \
+$ mvn install:install-file \
  -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
  -Dversion=4.5-SNAPSHOT \
- -DgeneratePom=false \
+ -DgeneratePom=true \
  -DgroupId=org.antlr \
  -DartifactId=antlr4-runtime \
  -Dpackaging=jar
 [INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ANTLR 4
+[INFO] ANTLR 4 Runtime Annotations
+[INFO] ANTLR 4 Runtime
+[INFO] ANTLR 4 Tool
+[INFO] ANTLR 4 Maven plugin
 [INFO]                                                                         
 [INFO] ------------------------------------------------------------------------
-[INFO] Building ANTLR 4 Maven plugin 4.5
+[INFO] Building ANTLR 4 4.5-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 [INFO] 
-[INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ antlr4-maven-plugin ---
+[INFO] --- maven-install-plugin:2.3.1:install-file (default-cli) @ antlr4-master ---
 [INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-SNAPSHOT.jar
+[INFO] Installing /var/folders/kg/rssn5crj5630ncbrjfgw8w_80000gn/T/mvninstall8348667768605639723.pom to /Users/parrt/.m2/repository/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] ANTLR 4 ........................................... SUCCESS [0.230s]
+[INFO] ANTLR 4 Runtime Annotations ....................... SKIPPED
+[INFO] ANTLR 4 Runtime ................................... SKIPPED
+[INFO] ANTLR 4 Tool ...................................... SKIPPED
+[INFO] ANTLR 4 Maven plugin .............................. SKIPPED
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time: 0.737 s
-[INFO] Finished at: 2015-01-12T17:17:10-08:00
-[INFO] Final Memory: 10M/368M
+[INFO] Total time: 0.980s
+[INFO] Finished at: Mon Jan 12 20:17:12 PST 2015
+[INFO] Final Memory: 7M/20M
 [INFO] ------------------------------------------------------------------------
 ```
 
-Ok, everything looks okay:
+Ok, everything looks okay. After doing the `./bild.py install` and the above maven manual installs, I see:
 
 ```bash
 $ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
+├── 4.5-SNAPSHOT
+│   ├── _maven.repositories
+│   ├── antlr4-4.5-SNAPSHOT.pom
+│   ├── antlr4-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
 /Users/parrt/.m2/repository/org/antlr/antlr4-master
 ├── 4.5-SNAPSHOT
-│   ├── _remote.repositories
-│   ├── antlr4-master-4.5-SNAPSHOT.jar
+│   ├── _maven.repositories
+│   ├── antlr4-master-4.5-SNAPSHOT.pom
 │   └── maven-metadata-local.xml
 └── maven-metadata-local.xml
 /Users/parrt/.m2/repository/org/antlr/antlr4-runtime
 ├── 4.5-SNAPSHOT
-│   ├── _remote.repositories
-│   ├── antlr4-runtime-4.5-SNAPSHOT.jar
-│   └── maven-metadata-local.xml
+│   ├── _maven.repositories
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
 ```
 
 # Deploy snapshot
