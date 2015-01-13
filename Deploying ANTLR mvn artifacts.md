@@ -2,6 +2,24 @@ This page explains how to create maven artifacts and deploy them to maven centra
 
 [Sonatype doc](http://central.sonatype.org/pages/ossrh-guide.html).
 
+# Install locally
+
+To test that I can submit a jar without having to build using maven, I did an install:
+
+```bash
+$ mvn install:install-file -Dfile=dist/antlr4-4.5-SNAPSHOT.jar   -Dversion=4.5-SNAPSHOT -DgeneratePom=false -DgroupId=org.antlr -DartifactId=antlr4-master -Dpackaging=jar
+...
+[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar
+...
+[INFO] ANTLR 4 ............................................ SUCCESS [  0.204 s]
+...
+$ diff /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar dist/antlr4-4.5-SNAPSHOT.jar
+$ 
+```
+
+
+
+# Old crap
 Good god. I needed a huge number of libraries to get the plug-in to compile but it does compile
 
 I needed maven-3.2.5/*, maven-plugin-annotations-3.4, plexus-build-api-0.0.7.jar, plexus-compiler-api-1.5.3.jar
