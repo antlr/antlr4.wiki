@@ -124,6 +124,23 @@ https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/
 https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/
 ```
 
+I'm trying this now:
+
+```bash
+$ mvn -Dmaven.install.skip=true \
+      -Dmaven.test.skip=true \
+      -Dmaven.compile.skip=true \
+      -Dmaven.package.skip=true \
+      -DrepositoryId=ossrh \
+      -Durl=https://oss.sonatype.org/content/repositories/snapshots deploy
+```
+
+but I get that authorization problem again even after I set the repository ID:
+
+```bash
+Failed to transfer file: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.045849-3.pom. Return code is: 401, ReasonPhrase:Unauthorized.
+```
+
 # Manual (non bild.py) install to .m2
 
 Ok, so I will stick with the dist dir.
@@ -284,4 +301,4 @@ The other thing to keep in mind is that ANTLR needs to build itself in the previ
         </dependency>
 ```
 
- mvn install -Dmaven.test.skip=true
+$ mvn install -Dmaven.test.skip=true
