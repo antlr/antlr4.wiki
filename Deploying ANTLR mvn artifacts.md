@@ -68,6 +68,10 @@ Looks fine and so now we have to get it up to maven central.
 
 # Deploy snapshot
 
+## Remove old snapshots
+
+Go to [sonatype view repos](https://oss.sonatype.org/#view-repositories) and put `https://oss.sonatype.org/content/repositories/snapshots` into the search box to find the repository. click on the repository that comes up and then type `org/antlr/antlr4...` into the search box in the pane below. It should show you all of the artifacts and then you can right-click and delete stuff.
+
 * copy dev stuff from root pom to tool and runtime poms; then remove antlr4/pom.xml
 * ask sonatype to clean 4.5-SN; or uniqueversion=true
 * notify poeople we don't use annotations and no jar
@@ -94,11 +98,14 @@ $ vi settings.xml
 $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
                        -DrepositoryId=ossrh \
                        -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
+                       -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-javadoc.jar \
+                       -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-sources.jar \
                        -DgroupId=org.antlr \
-                       -DartifactId=antlr4-master \
+                       -DartifactId=antlr4 \
                        -Dversion=4.5-SNAPSHOT \
                        -Dpackaging=jar \
                        -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -DuniqueVersion=true \
                        -DgeneratePom=false
 ...
 Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
@@ -110,10 +117,13 @@ Holy crap! It worked! Do it for the runtime now:
 $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
                        -DrepositoryId=ossrh \
                        -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
+                       -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-javadoc.jar \
+                       -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-sources.jar \
                        -DgroupId=org.antlr \
                        -DartifactId=antlr4-runtime \
                        -Dversion=4.5-SNAPSHOT \
                        -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -DuniqueVersion=true \
                        -Dpackaging=jar \
                        -DgeneratePom=false
 ...
@@ -121,7 +131,7 @@ Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antl
 ...
 ```
 
-Wow. It stick stuff here:
+Wow. It sticks stuff here:
 
 ```
 https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/
@@ -144,6 +154,8 @@ but I get that authorization problem again even after I set the repository ID:
 ```bash
 Failed to transfer file: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.045849-3.pom. Return code is: 401, ReasonPhrase:Unauthorized.
 ```
+
+
 
 # Manual (non bild.py) install to .m2
 
