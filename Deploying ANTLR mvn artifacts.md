@@ -6,7 +6,41 @@ First, here is where I was [granted permission to push](https://issues.sonatype.
 
 # Install locally
 
-To test that I can submit a jar without having to build using maven, I did an install:
+To test that I can submit a jar without having to build using maven, I did an install. First
+
+```bash
+$ ./bild.py install
+```
+
+which copies everything over to the usual maven cache area.  We get this:
+
+```bash
+$ tree /Users/parrt/.m2/repository/org/antlr/antlr4
+/Users/parrt/.m2/repository/org/antlr/antlr4
+├── 4.5-SNAPSHOT
+│   ├── _maven.repositories
+│   ├── antlr4-4.5-SNAPSHOT.pom
+│   ├── antlr4-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
+```
+
+Wait. that doesn't generate any jar files.  That is very strange because maven says 
+
+```bash
+...
+[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-SNAPSHOT.jar
+...
+```
+
+But does not actually move that jar!
+
+Ok, so I will stick with the dist dir.
 
 ```bash
 $ rm -rf ~/.m2/repository/org/antlr/antlr4*
