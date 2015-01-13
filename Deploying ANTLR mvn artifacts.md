@@ -1,5 +1,7 @@
 This page explains how to create maven artifacts and deploy them to maven central. It includes information about creating the maven plug-in as well.
 
+First, here is where I was [granted permission to push](https://issues.sonatype.org/browse/OSSRH-4789).
+
 [Sonatype doc](http://central.sonatype.org/pages/ossrh-guide.html).
 
 # Install locally
@@ -77,6 +79,20 @@ $ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
 │   ├── _remote.repositories
 │   ├── antlr4-runtime-4.5-SNAPSHOT.jar
 │   └── maven-metadata-local.xml
+```
+
+# Deploy snapshot
+
+Any version with -SNAPSHOT in it is not a stable release.
+
+```bash
+$ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
+                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
+                       -DgroupId=org.antlr \
+                       -DartifactId=antlr4-master \
+                       -Dversion=4.5-SNAPSHOT \
+                       -Dpackaging=jar \
+                       -DgeneratePom=false
 ```
 
 # Old crap
