@@ -7,10 +7,11 @@ This page explains how to create maven artifacts and deploy them to maven centra
 To test that I can submit a jar without having to build using maven, I did an install:
 
 ```bash
+$ rm -rf ~/.m2/repository/org/antlr/antlr4*
 $ cd /tmp
 $ mvn install:install-file \
-  -Dfile=/Users/parrt/antlr/code/antlr4dist/antlr4-4.5-SNAPSHOT.jar \
-  -Dversion=4.5-SNAPSHOT \
+ -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
+ -Dversion=4.5-SNAPSHOT \
  -DgeneratePom=false \
  -DgroupId=org.antlr \
  -DartifactId=antlr4-master \
@@ -22,20 +23,61 @@ $ mvn install:install-file \
 [INFO] ------------------------------------------------------------------------
 [INFO] 
 [INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ antlr4-maven-plugin ---
-[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar
+[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time: 0.727 s
-[INFO] Finished at: 2015-01-12T17:13:30-08:00
+[INFO] Total time: 0.744 s
+[INFO] Finished at: 2015-01-12T17:16:18-08:00
 [INFO] Final Memory: 10M/368M
 [INFO] ------------------------------------------------------------------------
 $ diff /Users/parrt/.m2/repository/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-SNAPSHOT.jar dist/antlr4-4.5-SNAPSHOT.jar
 $ 
 ```
 
-That seems to work and without using a pom file. (I jumped up to the `tmp` dir notice).
+That seems to work and without using a pom file. (I jumped up to the `tmp` dir notice).  Ok, now for the runtime:
 
+```bash
+mvn install:install-file \
+ -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
+ -Dversion=4.5-SNAPSHOT \
+ -DgeneratePom=false \
+ -DgroupId=org.antlr \
+ -DartifactId=antlr4-runtime \
+ -Dpackaging=jar
+[INFO] Scanning for projects...
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building ANTLR 4 Maven plugin 4.5
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ antlr4-maven-plugin ---
+[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 0.737 s
+[INFO] Finished at: 2015-01-12T17:17:10-08:00
+[INFO] Final Memory: 10M/368M
+[INFO] ------------------------------------------------------------------------
+```
+
+Ok, everything looks okay:
+
+```bash
+$ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
+/Users/parrt/.m2/repository/org/antlr/antlr4-master
+├── 4.5-SNAPSHOT
+│   ├── _remote.repositories
+│   ├── antlr4-master-4.5-SNAPSHOT.jar
+│   └── maven-metadata-local.xml
+└── maven-metadata-local.xml
+/Users/parrt/.m2/repository/org/antlr/antlr4-runtime
+├── 4.5-SNAPSHOT
+│   ├── _remote.repositories
+│   ├── antlr4-runtime-4.5-SNAPSHOT.jar
+│   └── maven-metadata-local.xml
+```
 
 # Old crap
 Good god. I needed a huge number of libraries to get the plug-in to compile but it does compile
