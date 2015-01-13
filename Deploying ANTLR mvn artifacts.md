@@ -126,7 +126,11 @@ $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/sna
                        -Dpackaging=jar \
                        -DgeneratePom=false
 ...
+Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-20150113.015947-1.jar (372 KB at 357.5 KB/sec)
+...
 ```
+
+Wow.
 
 # Old crap
 Good god. I needed a huge number of libraries to get the plug-in to compile but it does compile
