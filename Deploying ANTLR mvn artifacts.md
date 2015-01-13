@@ -108,7 +108,7 @@ $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/sna
                        -DartifactId=antlr4 \
                        -Dversion=4.5-SNAPSHOT \
                        -Dpackaging=jar \
-                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -DpomFile=/Users/parrt/antlr/code/antlr4/tool/pom.xml \
                        -DuniqueVersion=true \
                        -DgeneratePom=false
 ...
@@ -126,7 +126,7 @@ $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/sna
                        -DgroupId=org.antlr \
                        -DartifactId=antlr4-runtime \
                        -Dversion=4.5-SNAPSHOT \
-                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml \
+                       -DpomFile=/Users/parrt/antlr/code/antlr4/runtime/Java/pom.xml \
                        -DuniqueVersion=true \
                        -Dpackaging=jar \
                        -DgeneratePom=false
