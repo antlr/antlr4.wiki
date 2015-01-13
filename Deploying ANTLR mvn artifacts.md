@@ -72,9 +72,13 @@ Looks fine and so now we have to get it up to maven central.
 
 Go to [sonatype view repos](https://oss.sonatype.org/#view-repositories) and put `https://oss.sonatype.org/content/repositories/snapshots` into the search box to find the repository. click on the repository that comes up and then type `org/antlr/antlr4...` into the search box in the pane below. It should show you all of the artifacts and then you can right-click and delete stuff.
 
-* copy dev stuff from root pom to tool and runtime poms; then remove antlr4/pom.xml
-* ask sonatype to clean 4.5-SN; or uniqueversion=true
-* notify poeople we don't use annotations and no jar
+## Deploying jars built from bild.py
+
+TODO:
+
+- [x] copy dev stuff from root pom to tool and runtime poms
+- [ ] remove antlr4/pom.xml
+- [ ] notify poeople we don't use annotations and no jar
 
 Any version with -SNAPSHOT in it is not a stable release. 
 
