@@ -68,6 +68,10 @@ Looks fine and so now we have to get it up to maven central.
 
 # Deploy snapshot
 
+* copy dev stuff from root pom to tool and runtime poms; then remove antlr4/pom.xml
+* ask sonatype to clean 4.5-SN; or uniqueversion=true
+* notify poeople we don't use annotations and no jar
+
 Any version with -SNAPSHOT in it is not a stable release. 
 
 First we need to set up authentication in `~/.m2/settings.xml`.  It should minimally have the following:
