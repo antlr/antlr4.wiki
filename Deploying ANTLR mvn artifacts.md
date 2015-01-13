@@ -64,41 +64,7 @@ $ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
 └── maven-metadata-local.xml.sha1
 ```
 
-
-Ok, everything looks okay. After doing the `./bild.py install` and the above maven manual installs, I see:
-
-```bash
-$ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-4.5-SNAPSHOT.pom
-│   ├── antlr4-4.5-SNAPSHOT.pom.md5
-│   ├── antlr4-4.5-SNAPSHOT.pom.sha1
-│   ├── maven-metadata-local.xml
-│   ├── maven-metadata-local.xml.md5
-│   └── maven-metadata-local.xml.sha1
-├── maven-metadata-local.xml
-├── maven-metadata-local.xml.md5
-└── maven-metadata-local.xml.sha1
-/Users/parrt/.m2/repository/org/antlr/antlr4-master
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-master-4.5-SNAPSHOT.pom
-│   └── maven-metadata-local.xml
-└── maven-metadata-local.xml
-/Users/parrt/.m2/repository/org/antlr/antlr4-runtime
-├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.md5
-│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.sha1
-│   ├── maven-metadata-local.xml
-│   ├── maven-metadata-local.xml.md5
-│   └── maven-metadata-local.xml.sha1
-├── maven-metadata-local.xml
-├── maven-metadata-local.xml.md5
-└── maven-metadata-local.xml.sha1
-```
+Looks fine and so now we have to get it up to maven central.
 
 # Deploy snapshot
 
