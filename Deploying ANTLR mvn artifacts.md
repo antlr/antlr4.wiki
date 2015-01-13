@@ -9,16 +9,29 @@ First, here is where I was [granted permission to push](https://issues.sonatype.
 To test that I can submit a jar without having to build using maven, I did an install. First
 
 ```bash
+$ ./bild.py clean
+$ ./bild.py mkjar
+$ ./bild.py mksrc
+$ ./bild.py mkdoc
 $ ./bild.py install
 ```
 
 which copies everything over to the usual maven cache area.  We get this:
 
 ```bash
-$ tree /Users/parrt/.m2/repository/org/antlr/antlr4
+$ tree /Users/parrt/.m2/repository/org/antlr/antlr4*
 /Users/parrt/.m2/repository/org/antlr/antlr4
 ├── 4.5-SNAPSHOT
-│   ├── _maven.repositories
+│   ├── _remote.repositories
+│   ├── antlr4-4.5-SNAPSHOT-javadoc.jar
+│   ├── antlr4-4.5-SNAPSHOT-javadoc.jar.md5
+│   ├── antlr4-4.5-SNAPSHOT-javadoc.jar.sha1
+│   ├── antlr4-4.5-SNAPSHOT-sources.jar
+│   ├── antlr4-4.5-SNAPSHOT-sources.jar.md5
+│   ├── antlr4-4.5-SNAPSHOT-sources.jar.sha1
+│   ├── antlr4-4.5-SNAPSHOT.jar
+│   ├── antlr4-4.5-SNAPSHOT.jar.md5
+│   ├── antlr4-4.5-SNAPSHOT.jar.sha1
 │   ├── antlr4-4.5-SNAPSHOT.pom
 │   ├── antlr4-4.5-SNAPSHOT.pom.md5
 │   ├── antlr4-4.5-SNAPSHOT.pom.sha1
@@ -28,17 +41,28 @@ $ tree /Users/parrt/.m2/repository/org/antlr/antlr4
 ├── maven-metadata-local.xml
 ├── maven-metadata-local.xml.md5
 └── maven-metadata-local.xml.sha1
+/Users/parrt/.m2/repository/org/antlr/antlr4-runtime
+├── 4.5-SNAPSHOT
+│   ├── _remote.repositories
+│   ├── antlr4-runtime-4.5-SNAPSHOT-javadoc.jar
+│   ├── antlr4-runtime-4.5-SNAPSHOT-javadoc.jar.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT-javadoc.jar.sha1
+│   ├── antlr4-runtime-4.5-SNAPSHOT-sources.jar
+│   ├── antlr4-runtime-4.5-SNAPSHOT-sources.jar.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT-sources.jar.sha1
+│   ├── antlr4-runtime-4.5-SNAPSHOT.jar
+│   ├── antlr4-runtime-4.5-SNAPSHOT.jar.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT.jar.sha1
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.md5
+│   ├── antlr4-runtime-4.5-SNAPSHOT.pom.sha1
+│   ├── maven-metadata-local.xml
+│   ├── maven-metadata-local.xml.md5
+│   └── maven-metadata-local.xml.sha1
+├── maven-metadata-local.xml
+├── maven-metadata-local.xml.md5
+└── maven-metadata-local.xml.sha1
 ```
-
-Wait. that doesn't generate any jar files.  That is very strange because maven says 
-
-```bash
-...
-[INFO] Installing /Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar to /Users/parrt/.m2/repository/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-SNAPSHOT.jar
-...
-```
-
-But does not actually move that jar!
 
 Ok, so I will stick with the dist dir.
 
@@ -194,6 +218,7 @@ $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/sna
                        -DartifactId=antlr4-master \
                        -Dversion=4.5-SNAPSHOT \
                        -Dpackaging=jar \
+                       -DpomFile=/Users/parrt/antlr/code/antlr4/pom.xml
                        -DgeneratePom=false
 ...
 Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
