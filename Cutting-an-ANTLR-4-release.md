@@ -8,7 +8,7 @@
 
 ## Bump version to 4.x
 
-Eedit the repository looking for 4.5 or whatever and update it. The version will be 4.5 but when copying the jars to the website below you will rename them to be a release candidate. Bump version in:
+Edit the repository looking for 4.5 or whatever and update it. The version will be 4.5 but when copying the jars to the website below you will rename them to be a release candidate. Bump version in:
 
  * antlr4-maven-plugin/pom.xml
  * bild.py
@@ -16,12 +16,16 @@ Eedit the repository looking for 4.5 or whatever and update it. The version will
  * runtime/Java/src/org/antlr/v4/runtime/RuntimeMetaData.java
  * tool/pom.xml
 
+Commit to repository.
+
 ## Make jars
 
 make jars, copy to download of website-antlr4.
 
 ```bash
 cd ~/antlr/code/antlr4
+git pull origin master
+git pull upstream master
 ./bild.py mkjar
 cd ~/antlr/sites/website-antlr4/download
 cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-rc-1-complete.jar
@@ -35,6 +39,7 @@ cd ~/antlr/code/antlr4
 ./bild.py mkdoc
 cd ~/antlr/sites/website-antlr4/api
 git checkout gh-pages
+git pull origin gh-pages
 jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-complete-javadoc.jar
 jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-javadoc.jar
 git commit -a -m 'freshen api doc'
@@ -80,6 +85,8 @@ make jars, copy to download of website-antlr4.
 
 ```bash
 cd ~/antlr/code/antlr4
+git pull origin master
+git pull upstream master
 ./bild.py mkjar
 cd ~/antlr/sites/website-antlr4/download
 cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-complete.jar 
@@ -89,8 +96,9 @@ cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5.jar
 ## Update javadoc for runtime and tool
 
 ```bash
-git checkout gh-pages
 cd ~/antlr/sites/website-antlr4/api
+git checkout gh-pages
+git pull origin gh-pages
 jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-complete-javadoc.jar
 jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-javadoc.jar
 git commit -a -m 'freshen api doc'
@@ -110,5 +118,4 @@ git push origin gh-pages
 ## Maven Deploy
 
 See [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deploying-ANTLR-mvn-artifacts).
-
 
