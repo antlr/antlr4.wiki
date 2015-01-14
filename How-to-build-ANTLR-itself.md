@@ -58,3 +58,7 @@ terence:master:/tmp/antlr4 $ head bild.log
 [01/13/15 18:56:20 javac ./bild.py:81 bilder.py:452] javac -version
 ...
 ```
+
+# Editing the ANTLR github wiki
+
+If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can clone `https://github.com/antlr/antlr4.wiki.git`.
