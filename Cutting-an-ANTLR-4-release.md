@@ -59,7 +59,7 @@ See [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deployi
 
 * Update [Doc main page](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/ANTLR+4+Documentation) and the [getting started](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/Getting+Started+with+ANTLR+v4) page to use the latest version.
 
-* add note about the prerelease to download/index.html (link) and download.html (note).
+* add note about the prerelease to download.html (note).
 
 # Cutting New Release
 
