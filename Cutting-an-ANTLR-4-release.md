@@ -34,6 +34,12 @@ cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5-rc-1.jar
 
 Add link to download/index.html.
 
+## Make JavaScript, C# artifacts
+
+*Eric, can you explain the mechanism here?*
+
+Add links to the artifacts from download/index.html and download.html
+
 ## Update javadoc for runtime and tool
 
 ```bash
@@ -94,6 +100,11 @@ cd ~/antlr/sites/website-antlr4/download
 cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-complete.jar 
 cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5.jar
 ```
+## Make JavaScript, C# artifacts
+
+*Eric, can you explain the mechanism here?*
+
+Add links to the artifacts from download/index.html and download.html
 
 ## Update javadoc for runtime and tool
 
