@@ -1,7 +1,7 @@
 Most programmers do not need the information on this page because they will simply download the appropriate jar(s) or use ANTLR through maven (via ANTLR's antlr4-maven-plugin). If you would like to fork the project and fix bugs or tweak the runtime code generation, then you will almost certainly need to build ANTLR itself. There are two components:
 
-1 the tool that compiles grammars down into parsers and lexers in one of the target languages
-1 the runtime used by those generated parsers and lexers.
+ 1. the tool that compiles grammars down into parsers and lexers in one of the target languages
+ 1. the runtime used by those generated parsers and lexers.
 
 As of 4.4, we use a Python script in the main directory called bild.py, which will bootstrap by pulling in the bilder.py library. You don't need to know much about what's inside, but the code is reasonably easy to read.
 
@@ -86,17 +86,17 @@ You can run the following commands:
 
 ```bash
 cd /tmp
-git clone https://github.com/antlr/antlr4-csharp.git
-git clone https://github.com/antlr/antlr4-javascript.git
-git clone https://github.com/antlr/antlr4-python2.git
-git clone https://github.com/antlr/antlr4-python3.git
+git clone git@github.com:antlr/antlr4-csharp.git
+git clone git@github.com:antlr/antlr4-javascript.git
+git clone git@github.com:antlr/antlr4-python2.git
+git clone git@github.com:com/antlr/antlr4-python3.git
 ```
 
 Then go back into the `antlr4` where the build script is and try to make a jar to see if everything is working.
 
 ```bash
 /tmp $ cd antlr4
-/tmp/antlr4 $ grep VERSION bild.py | head -1
+/tmp/antlr4 $ grep VERSION bild.py | head -2
 BOOTSTRAP_VERSION = "4.4"
 VERSION = "4.5-SNAPSHOT"
 /tmp/antlr4 $ ./bild.py mkjar
@@ -118,10 +118,69 @@ You'll see that it builds the complete jar twice. ANTLR 4.5 has an ANTLR 4 gramm
 
 # Testing tool and targets
 
-In order to perform the tests, make sure that you have all of the targets per the previous section.
+In order to perform the tests, make sure that you have all of the targets per the previous section. Then, launched the tests of all targets with:
+
+```bash
+./bild.py tests
+```
+
+This should peg all of your CPUs as it tries to launch the tests in parallel. Note that we have seen some tests fail when the C# target tests are run in parallel. They work fine in serial always (e.g., from your development environment).
+
+You should see output like
+
+```bash
+...
+Testing Python3 ...
+org.antlr.v4.test.rt.py3.TestCompositeLexers: 2 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestSemPredEvalLexer: 7 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestParseTrees: 8 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestListeners: 7 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestLexerErrors: 12 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestCompositeParsers: 15 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestFullContextParsing: 15 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestSets: 23 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestParserErrors: 26 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestParserExec: 32 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestSemPredEvalParser: 26 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestLeftRecursion: 95 tests, 0 failures
+org.antlr.v4.test.rt.py3.TestLexerExec: 38 tests, 0 failures
+Python3 tests complete
+Testing JavaScript ...
+org.antlr.v4.test.rt.js.node.TestBitSetWordSize: 1 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestCompositeLexers: 2 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestSemPredEvalLexer: 7 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestListeners: 7 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestParseTrees: 8 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestLexerErrors: 12 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestCompositeParsers: 15 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestFullContextParsing: 15 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestSets: 23 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestParserErrors: 26 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestSemPredEvalParser: 26 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestParserExec: 32 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestLexerExec: 38 tests, 0 failures
+org.antlr.v4.test.rt.js.node.TestLeftRecursion: 95 tests, 0 failures
+JavaScript tests complete
+bild succeeded
+```
+
+# Building ANTLR in Intellij
+
+I build ANTLR during development in Intellij directly. The necessary project files are included in the repository in directory `.idea` and files:
+
+```bash
+$ cd /tmp/antlr4
+$ find . -name '*.iml'
+./antlr4.iml
+./runtime/Java/runtime.iml
+./tool/tool.iml
+```
 
 # Editing the ANTLR github wiki
 
-If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can clone:
+If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can fork antlr/antlr4 at github and then clone from *YOUR_ID*:
 
-`https://github.com/antlr/antlr4.wiki.git`
+```bash
+$ cd /tmp
+$ git clone git@github.com:YOUR_ID/antlr4.wiki.git
+```
