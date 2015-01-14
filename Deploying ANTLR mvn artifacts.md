@@ -16,6 +16,12 @@ $ ./bild.py mkdoc
 $ ./bild.py install
 ```
 
+or just
+
+```bash
+$ ./bild.py install
+```
+
 which copies everything over to the usual maven cache area.  We get this:
 
 ```bash
@@ -75,10 +81,6 @@ Go to [sonatype view repos](https://oss.sonatype.org/#view-repositories) and put
 ## Deploying jars built from bild.py
 
 TODO:
-
-- [x] copy dev stuff from root pom to tool and runtime poms
-- [ ] remove antlr4/pom.xml
-- [ ] notify poeople we don't use annotations and no jar
 
 Any version with -SNAPSHOT in it is not a stable release. 
 
