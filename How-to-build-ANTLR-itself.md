@@ -59,6 +59,15 @@ terence:master:/tmp/antlr4 $ head bild.log
 ...
 ```
 
+# Testing tool and targets
+
+Here are the github repositories for the various targets (Java is contained within the main `antlr4` tool).
+
+* [antlr4-csharp](https://github.com/antlr/antlr4-csharp.git)
+* [antlr4-javascript](https://github.com/antlr/antlr4-javascript.git)
+* [antlr4-python2](https://github.com/antlr/antlr4-python2.git)
+* [antlr4-python3](https://github.com/antlr/antlr4-python3.git)
+
 # Editing the ANTLR github wiki
 
 If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can clone `https://github.com/antlr/antlr4.wiki.git`.
