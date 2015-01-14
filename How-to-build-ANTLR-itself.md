@@ -5,13 +5,15 @@ Most programmers do not need the information on this page because they will simp
 
 As of 4.4, we use a Python script in the main directory called bild.py, which will bootstrap by pulling in the bilder.py library. You don't need to know much about what's inside, but the code is reasonably easy to read.
 
+I will assume that the root directory is `/tmp` for the purposes of explaining how to build ANTLR in this document.
+
 # Get the source
 
-The first step is to get the Java source code from the ANTLR 4 repository﻿ at github. You can download the repository from github, but the easiest thing to do is simply clone the repository on your local disk:
+The first step is to get the Java source code from the ANTLR 4 repository at github. You can download the repository from github, but the easiest thing to do is simply clone the repository on your local disk:
 
 ```bash
-
-terence:/tmp $ git clone git@github.com:antlr/antlr4.git
+$ cd /tmp
+/tmp $ git clone git@github.com:antlr/antlr4.git
 Cloning into 'antlr4'...
 remote: Counting objects: 43273, done.
 remote: Compressing objects: 100% (57/57), done.
@@ -26,7 +28,7 @@ Checking connectivity... done.
 First, let's make sure everything is clean just out of habit:
 
 ```bash
-terence:master:/tmp/antlr4 $ ./bild.py clean
+/tmp/antlr4 $ ./bild.py clean
 bootstrapping; downloading bilder.py
 target clean
 bild succeeded
@@ -35,7 +37,7 @@ bild succeeded
 Compiling the source code is easy:
 
 ```bash
-terence:master:/tmp/antlr4 $ ./bild.py compile
+/tmp/antlr4 $ ./bild.py compile
 target compile
 require parsers
 build compile
@@ -45,7 +47,7 @@ bild succeeded
 Take a look in the bild.log file that is always produced if you'd like to see precisely what commands were executed and their output:
 
 ```bash
-terence:master:/tmp/antlr4 $ head bild.log
+/tmp/antlr4 $ head bild.log
 [01/13/15 18:56:16 <module> ./bild.py:39 bilder.py:107] platform=darwin
 [01/13/15 18:56:16 <module> ./bild.py:39 bilder.py:108] jdk={'1.6': '/System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home', '1.7': '/Library/Java/JavaVirtualMachines/jdk1.7.0_51.jdk/Contents/Home', '1.8': '/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home'}
 [01/13/15 18:56:16] require parsers
@@ -59,15 +61,67 @@ terence:master:/tmp/antlr4 $ head bild.log
 ...
 ```
 
-# Testing tool and targets
+You will also notice that the build script has pulled in the necessary jars, sort of like maven would:
 
-Here are the github repositories for the various targets (Java is contained within the main `antlr4` tool).
+```bash
+$ ls ~/.bild/jars/
+ST-4.0.8.jar			antlr-4.5-SNAPSHOT-complete.jar	bild-junit.jar
+antlr-3.5.1-complete.jar	antlr-4.5-complete.jar		hamcrest-core-1.3.jar
+antlr-3.5.1-runtime.jar		antlr-4.5-rc-1-complete.jar	junit-4.11.jar
+antlr-4.4-complete.jar		antlr4-4.5-complete.jar
+```
+
+# Making tool and runtime jars
+
+Because the build script expects all targets (the usual case), you must pull all of those target repositories in as well. We have kept them as separate repositories for organizational purposes and not because they are separate projects.
+
+Here are the github repositories for the various targets (Java is contained within the main `antlr4` tool):
 
 * [antlr4-csharp](https://github.com/antlr/antlr4-csharp.git)
 * [antlr4-javascript](https://github.com/antlr/antlr4-javascript.git)
 * [antlr4-python2](https://github.com/antlr/antlr4-python2.git)
 * [antlr4-python3](https://github.com/antlr/antlr4-python3.git)
 
+You can run the following commands:
+
+```bash
+cd /tmp
+git clone https://github.com/antlr/antlr4-csharp.git
+git clone https://github.com/antlr/antlr4-javascript.git
+git clone https://github.com/antlr/antlr4-python2.git
+git clone https://github.com/antlr/antlr4-python3.git
+```
+
+Then go back into the `antlr4` where the build script is and try to make a jar to see if everything is working.
+
+```bash
+/tmp $ cd antlr4
+/tmp/antlr4 $ grep VERSION bild.py | head -1
+BOOTSTRAP_VERSION = "4.4"
+VERSION = "4.5-SNAPSHOT"
+/tmp/antlr4 $ ./bild.py mkjar
+target mkjar
+require compile
+require parsers
+build compile
+build mkjar_complete
+Generated dist/antlr4-4.5-SNAPSHOT-complete.jar
+require compile
+Generated dist/antlr4-4.5-SNAPSHOT-complete.jar
+Generated dist/antlr4-4.5-SNAPSHOT.jar
+bild succeeded
+/tmp/antlr4 $ ls dist
+antlr4-4.5-SNAPSHOT-complete.jar	antlr4-4.5-SNAPSHOT.jar
+```
+
+You'll see that it builds the complete jar twice. ANTLR 4.5 has an ANTLR 4 grammar in it which must be built with the previous version because we cannot assume that the current version is available. Once we have built a valid ANTLR 4.5 using, say, 4.4, then we rebuild it using itself.
+
+# Testing tool and targets
+
+In order to perform the tests, make sure that you have all of the targets per the previous section.
+
 # Editing the ANTLR github wiki
 
-If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can clone `https://github.com/antlr/antlr4.wiki.git`.
+If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can clone:
+
+`https://github.com/antlr/antlr4.wiki.git`
