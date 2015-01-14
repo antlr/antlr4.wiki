@@ -32,6 +32,8 @@ cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-rc-1-complete.jar
 cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5-rc-1.jar
 ```
 
+Add link to download/index.html.
+
 ## Update javadoc for runtime and tool
 
 ```bash
