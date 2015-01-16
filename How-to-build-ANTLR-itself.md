@@ -188,15 +188,6 @@ First, download [bnd](http://www.aqute.biz/Bnd/Bnd) tool and make an alias for c
 alias bnd='java -jar /usr/local/lib/biz.aQute.bnd-3.0.0.jar'
 ```
 
-# Editing the ANTLR github wiki
-
-If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can fork antlr/antlr4 at github and then clone from *YOUR_ID*:
-
-```bash
-$ cd /tmp
-$ git clone git@github.com:YOUR_ID/antlr4.wiki.git
-```
-
 Our regular `mkjar` bild target generates the following manifest:
 
 ```
@@ -208,4 +199,28 @@ Implementation-Vendor-Id: org.antlr
 Build-Jdk: 1.6
 Built-By: parrt
 Created-By: http://www.bildtool.org
+```
+
+Interesting. This prints exactly the existing jar manifest looks like:
+
+```bash
+$ bnd antlr4-4.5.jar 
+[MANIFEST antlr4-4.5]
+Build-Jdk                                1.6                                     
+Built-By                                 parrt                                   
+Created-By                               http://www.bildtool.org                 
+Implementation-Title                     ANTLR 4 Runtime                         
+Implementation-Vendor                    ANTLR                                   
+Implementation-Vendor-Id                 org.antlr                               
+Implementation-Version                   4.5                                     
+Manifest-Version                         1.0
+```
+
+# Editing the ANTLR github wiki
+
+If you are a kind soul and would like to fix some of the documentation associated with building and managing handler, such as this page, you can fork antlr/antlr4 at github and then clone from *YOUR_ID*:
+
+```bash
+$ cd /tmp
+$ git clone git@github.com:YOUR_ID/antlr4.wiki.git
 ```
