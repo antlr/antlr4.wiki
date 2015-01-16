@@ -223,7 +223,7 @@ cd dist
 bnd wrap --output antlr4-4.5-osgi.jar antlr4-4.5.jar 
 ```
 
-The manifested generates is as follows:
+The manifest file it generates is:
 
 ```
 Manifest-Version: 1.0
@@ -269,6 +269,12 @@ Import-Package: javax.annotation.processing;resolution:=optional,javax.i
 Originally-Created-By: http://www.bildtool.org
 Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.6))"
 Tool: Bnd-3.0.0.201501151451
+```
+
+Use the following to test the updated jar:
+
+```bash
+bnd print --verify antlr4-4.5-osgi.jar 
 ```
 
 # Editing the ANTLR github wiki
