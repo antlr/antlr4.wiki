@@ -1,44 +1,119 @@
-# Cutting Release Candidate
+# Cutting an ANTLR Release
 
-* create a release candidate tag 4.x-rc-1.
+* create a release candidate tag 4.x-rc-1 or full 4.5 tag
+```bash
+git tag -a 4.5 -m 'ANTLR final release 4.5'
+git push origin 4.5
+```
+* create a pre-release or full release at github; [Example 4.5-rc-1](https://github.com/antlr/antlr4/releases/tag/4.5-rc-1)
 
-* create a pre-release release at github; [Example 4.5-rc-1](https://github.com/antlr/antlr4/releases/tag/4.5-rc-1)
-
-* make sure bilder.py is right version before ./bild.py
+* make sure `bilder.py` is right version before calling `./bild.py`; you can just remove it and it will bootstrap by downloading itself again.
 
 ## Bump version to 4.x
 
-Edit the repository looking for 4.5 or whatever and update it. The version will be 4.5 but when copying the jars to the website below you will rename them to be a release candidate. Bump version in:
+Edit the repository looking for 4.5 or whatever and update it. The version will be 4.5 but when copying the jars to the website below you will rename them to be a release candidate. Bump version in the following files:
 
  * antlr4-maven-plugin/pom.xml
  * bild.py
  * runtime/Java/pom.xml
  * runtime/Java/src/org/antlr/v4/runtime/RuntimeMetaData.java
  * tool/pom.xml
+ * ../antlr4-python2/setup.py
+ * ../antlr4-python2/src/antlr4/Recognizer.py
+ * ../antlr4-python3/setup.py
+ * ../antlr4-python3/src/antlr4/Recognizer.py
+ * ../antlr4-python3/tool/resources/org/antlr/v4/tool/templates/codegen/Python3/Python3.stg
+ * ../antlr4-python3/tool/src/org/antlr/v4/codegen/Python3Target.java
+ * ../antlr4-csharp/runtime/CSharp/Antlr4.Runtime/Properties/AssemblyInfo.cs
+ * ../antlr4-csharp/tool/src/org/antlr/v4/codegen/CSharpTarget.java
+ * ../antlr4-javascript/
+
+Here is a simple script to display any line from the critical files with `4.5` in it:
+
+```bash
+for f in antlr4-maven-plugin/pom.xml \
+        bild.py \
+        runtime/Java/pom.xml \
+        runtime/Java/src/org/antlr/v4/runtime/RuntimeMetaData.java \
+        tool/pom.xml \
+        ../antlr4-python2/setup.py \
+        ../antlr4-python2/src/antlr4/Recognizer.py \
+        ../antlr4-python3/setup.py \
+        ../antlr4-python3/src/antlr4/Recognizer.py \
+        ../antlr4-python3/tool/resources/org/antlr/v4/tool/templates/codegen/Python3/Python3.stg \
+        ../antlr4-python3/tool/src/org/antlr/v4/codegen/Python3Target.java \
+        ../antlr4-csharp/runtime/CSharp/Antlr4.Runtime/Properties/AssemblyInfo.cs \
+        ../antlr4-csharp/tool/src/org/antlr/v4/codegen/CSharpTarget.java \
+        ../antlr4-javascript/
+do
+        echo "----------" $f "----------"
+        grep '4\.5' $f
+done
+```
 
 Commit to repository.
 
-## Make jars
+## Make ANTLR Java jars and deploy
 
-make jars, copy to download of website-antlr4.
+Make jars, copy to download of website-antlr4 to deploy
 
 ```bash
 cd ~/antlr/code/antlr4
 git pull origin master
 git pull upstream master
 ./bild.py mkjar
-cd ~/antlr/sites/website-antlr4/download
-cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-rc-1-complete.jar
-cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5-rc-1.jar
+cp  dist/antlr4-4.5-complete.jar ~/antlr/sites/website-antlr4/download/antlr-4.5-complete.jar
+cp  dist/antlr4-4.5.jar ~/antlr/sites/website-antlr4/download/antlr-runtime-4.5.jar
+pushd ~/antlr/sites/website-antlr4/download
+git add antlr-4.5-complete.jar
+git add antlr-runtime-4.5.jar
+popd
 ```
 
-Add link to download/index.html.
+Add link to `download/index.html`.
 
-## Make JavaScript, C# artifacts
+We need to also get the Java files over to sonatype for `SNAPSHOT`s. Go to [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deploying-ANTLR-mvn-artifacts).
 
-*Eric, can you explain the mechanism here?*
 
-Add links to the artifacts from download/index.html and download.html
+## Make/Deploy JavaScript, Python, C# artifacts
+
+You can make the individual targets if you want, but it's easiest to simply say
+
+```bash
+cd ~/antlr/code/antlr4
+./bild.py target_artifacts
+```
+
+Gives output like the following:
+
+```bash
+target target_artifacts
+Generated dist/antlr-javascript-runtime-4.5.zip
+Generated dist/antlr4-python2-runtime-4.5.tar.gz
+Generated dist/antlr4-python3-runtime-4.5.tar.gz
+Generated dist/antlr-csharp-runtime-4.5.zip
+bild succeeded
+```
+
+Then just copy the two zips, that are downloads instead of deployed on another site, over into the download area:
+
+```bash
+cp dist/antlr-csharp-runtime-4.5.zip      ~/antlr/sites/website-antlr4/download
+cp dist/antlr-javascript-runtime-4.5.zip  ~/antlr/sites/website-antlr4/download
+pushd ~/antlr/sites/website-antlr4/download
+git add antlr-csharp-runtime-4.5.zip
+git add antlr-javascript-runtime-4.5.zip
+popd
+```
+
+The Python targets get deployed with `deploy.py`:
+
+```bash
+cd ~/antlr/code/antlr4
+./deploy.py pypi
+```
+
+Add links to the artifacts from `download.html`
 
 ## Update javadoc for runtime and tool
 
@@ -67,68 +142,4 @@ See [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deployi
 
 * add note about the prerelease to download.html (note).
 
-# Cutting New Release
-
-* create a release tag 4.x
-
-* create a pre-release release at github; [Example 4.5-rc-1](https://github.com/antlr/antlr4/releases/tag/4.5-rc-1)
-
-* make sure bilder.py is right version before ./bild.py
-
-## Bump version to 4.x
-
-Edit the repository looking for 4.5 or whatever and update it; bump version in:
- * antlr4-maven-plugin/pom.xml
- * bild.py
- * runtime/Java/pom.xml
- * runtime/Java/src/org/antlr/v4/runtime/RuntimeMetaData.java
- * tool/pom.xml
-that version could be 4.5 but when creating the jars below you will use a copy of the build script to set the version to a release candidate.
-
-* update bild.py script if necessary for things other than the version. deploy snapshot versus release for maven?
-
-## Make jars
-
-make jars, copy to download of website-antlr4.
-
-```bash
-cd ~/antlr/code/antlr4
-git pull origin master
-git pull upstream master
-./bild.py mkjar
-cd ~/antlr/sites/website-antlr4/download
-cp  ~/antlr/code/antlr4/dist/antlr4-4.5-complete.jar antlr-4.5-complete.jar 
-cp  ~/antlr/code/antlr4/dist/antlr4-4.5.jar antlr-runtime-4.5.jar
-```
-## Make JavaScript, C# artifacts
-
-*Eric, can you explain the mechanism here?*
-
-Add links to the artifacts from download/index.html and download.html
-
-## Update javadoc for runtime and tool
-
-```bash
-cd ~/antlr/sites/website-antlr4/api
-git checkout gh-pages
-git pull origin gh-pages
-jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-complete-javadoc.jar
-jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-javadoc.jar
-git commit -a -m 'freshen api doc'
-git push origin gh-pages
-```
-
-## Update doc
-
-* Update [wiki target descriptions](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/Runtime+Libraries+and+Code+Generation+Targets)
-
-* Update [Doc main page](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/ANTLR+4+Documentation) and the [getting started](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/Getting+Started+with+ANTLR+v4) page to use the latest version.
-
-* add to download/index.html and download.html
-
 ## Update Intellij plug-in
-
-## Maven Deploy
-
-See [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deploying-ANTLR-mvn-artifacts).
-
