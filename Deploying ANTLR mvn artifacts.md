@@ -272,7 +272,23 @@ https://oss.sonatype.org/#stagingRepositories
 
 Mine was the last one because I had just pushed it but it will be something like `organtlr-1-26`. When you think you have the right stuff in there, after being able to push multiple times, you can hit the close button above the list of bundles and it will evaluate things according to the requirements.
 
-If it passes then you can release it by pressing the Release button.
+If it passes then you can release it by pressing the Release button.  heh, cool.  I got email from them that says:
+
+```
+...
+The following artifacts have been staged
+
+/org/antlr/antlr4-maven-plugin/4.5/antlr4-maven-plugin-4.5.pom.asc
+(SHA1: ebd1341c7821ebfa52452718fc8ce11fe7d441cc)
+/org/antlr/antlr4-maven-plugin/4.5/antlr4-maven-plugin-4.5.pom
+(SHA1: f52c70be1f236217479a7b9940b17b0933fdbe27)
+/org/antlr/antlr4-maven-plugin/4.5/antlr4-maven-plugin-4.5.jar.asc
+(SHA1: 0f71fa13e2391c299b7580ad73bacb3a2e5062b4)
+/org/antlr/antlr4-maven-plugin/4.5/antlr4-maven-plugin-4.5.jar
+(SHA1: 9de4907ee6223f9dd47de5238af24de26af80d0f)
+...
+```
+
 
 # Manual (non bild.py) install to .m2
 
