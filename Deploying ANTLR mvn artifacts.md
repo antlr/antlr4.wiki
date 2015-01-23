@@ -105,22 +105,22 @@ Then, just run
 
 which will ensure that everything is built and push all of the appropriate jars to the snapshot area of maven central. This of course assumes that your version has `-SNAPSHOT` as a suffix.
 
-## Deploying jars manually (those built from bild.py)
+## Deploying SNAPSHOT jars manually (those built from bild.py)
 
 ```bash
 # must correspond to <id>ossrh</id> in settings.xml
 $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
-                       -DrepositoryId=ossrh \
-                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
-                       -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-javadoc.jar \
-                       -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-sources.jar \
-                       -DgroupId=org.antlr \
-                       -DartifactId=antlr4 \
-                       -Dversion=4.5-SNAPSHOT \
-                       -Dpackaging=jar \
-                       -DpomFile=/Users/parrt/antlr/code/antlr4/tool/pom.xml \
-                       -DuniqueVersion=true \
-                       -DgeneratePom=false
+   -DrepositoryId=ossrh \
+   -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete.jar \
+   -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-sources.jar \
+   -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-complete-javadoc.jar \
+   -DgroupId=org.antlr \
+   -DartifactId=antlr4 \
+   -Dversion=4.5-SNAPSHOT \
+   -Dpackaging=jar \
+   -DpomFile=/Users/parrt/antlr/code/antlr4/tool/pom.xml \
+   -DuniqueVersion=true \
+   -DgeneratePom=false
 ...
 Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-master/4.5-SNAPSHOT/antlr4-master-4.5-20150113.015645-2.jar (1892 KB at 1740.6 KB/sec)
 ```
@@ -129,17 +129,17 @@ Holy crap! It worked! Do it for the runtime now:
 
 ```bash
 $ mvn deploy:deploy-file -Durl=https://oss.sonatype.org/content/repositories/snapshots \
-                       -DrepositoryId=ossrh \
-                       -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
-                       -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-javadoc.jar \
-                       -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-sources.jar \
-                       -DgroupId=org.antlr \
-                       -DartifactId=antlr4-runtime \
-                       -Dversion=4.5-SNAPSHOT \
-                       -DpomFile=/Users/parrt/antlr/code/antlr4/runtime/Java/pom.xml \
-                       -DuniqueVersion=true \
-                       -Dpackaging=jar \
-                       -DgeneratePom=false
+   -DrepositoryId=ossrh \
+   -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT.jar \
+   -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-sources.jar \
+   -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-SNAPSHOT-javadoc.jar \
+   -DgroupId=org.antlr \
+   -DartifactId=antlr4-runtime \
+   -Dversion=4.5-SNAPSHOT \
+   -DpomFile=/Users/parrt/antlr/code/antlr4/runtime/Java/pom.xml \
+   -DuniqueVersion=true \
+   -Dpackaging=jar \
+   -DgeneratePom=false
 ...
 Uploaded: https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/antlr4-runtime-4.5-20150113.015947-1.jar (372 KB at 357.5 KB/sec)
 ...
@@ -151,6 +151,128 @@ Wow. It sticks stuff here:
 https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4/4.5-SNAPSHOT/
 https://oss.sonatype.org/content/repositories/snapshots/org/antlr/antlr4-runtime/4.5-SNAPSHOT/
 ```
+
+# Deploy ANTLR maven plugin
+
+Apparently `mvn deploy` is not good enough and we need to sign the pom and jar. I added this to my `~/.m2/settings.xml` file:
+
+```xml
+<profiles>
+		<profile>
+		  <activation>
+				<activeByDefault>false</activeByDefault>
+		  </activation>
+		  <properties>
+				<gpg.keyname>55DBXXXX</gpg.keyname>
+		  </properties>
+		</profile>
+</profiles>
+```
+
+I also had to update the pom.xml in the ANTLR maven plug-in dir to [include signing stuff](https://github.com/parrt/antlr4/commit/b033b5ceb12ad12a8ac2fb030dfeec94bd526981).
+
+At that point, this will work:
+
+```bash
+mvn deploy
+```
+
+It asks me for my passphrase.
+
+## Deploying release jars manually (those built from bild.py)
+
+According to:
+
+http://central.sonatype.org/pages/requirements.html
+
+we have to use PGP to sign all of the artifacts. So first we need to do this:
+
+http://central.sonatype.org/pages/working-with-pgp-signatures.html
+
+```bash
+$ brew install gpg
+$ gpg --gen-key # if you have not set this up
+$ gpg --keyserver hkp://pool.sks-keyservers.net --send-keys 55DBXXXX # export your public key
+gpg: sending key 55DBXXXX to hkp server pool.sks-keyservers.net
+```
+
+Then sign and verify all of the artifacts:
+
+```bash
+$ gpg -ab dist/antlr4-4.5-complete.jar  # sign it
+... asks for your passphrase each time ...
+$ gpg --verify dist/antlr4-4.5-complete.jar.asc
+gpg: Signature made Fri Jan 23 13:02:24 2015 PST using RSA key ID XXXXXXX
+gpg: Good signature from "Terence Parr (ANTLR Project Lead) <parrt@antlr.org>"
+```
+
+Or with a loop:
+
+```bash
+for f in dist/antlr4-*.jar
+do
+	gpg -ab $f
+	gpg --verify $f.asc
+done
+```
+
+Ok, here are the instructions it looks like for manual deploy:
+
+http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html
+
+The following does the signing along with the deploy it looks like. The following worked after I entered my passphrase two times:
+
+```bash
+mvn gpg:sign-and-deploy-file \
+  -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ \
+  -DrepositoryId=ossrh \
+  -Dpackaging=jar \
+  -DpomFile=/Users/parrt/antlr/code/antlr4/tool/pom.xml \
+  -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-complete.jar \
+  -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-complete-sources.jar \
+  -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-complete-javadoc.jar
+```
+
+*I believe you can do this multiple times to make sure you have the latest stuff up there; it's only when we go to the website and deploy that it gets released.*
+
+It uploaded stuff like:
+
+```bash
+https://oss.sonatype.org/service/local/staging/deploy/maven2/org/antlr/antlr4/4.5/antlr4-4.5.jar
+https://oss.sonatype.org/service/local/staging/deploy/maven2/org/antlr/antlr4/4.5/antlr4-4.5.pom
+https://oss.sonatype.org/service/local/staging/deploy/maven2/org/antlr/antlr4/maven-metadata.xml
+https://oss.sonatype.org/service/local/staging/deploy/maven2/org/antlr/antlr4/4.5/antlr4-4.5.pom.asc
+https://oss.sonatype.org/service/local/staging/deploy/maven2/org/antlr/antlr4/4.5/antlr4-4.5.jar.asc
+```
+
+Notice that the artifact ID is `antlr4` not `antlr4-complete`, which is used as part of the jar name available for download (the stuff not part of maven).
+
+```bash
+mvn gpg:sign-and-deploy-file \
+  -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ \
+  -DrepositoryId=ossrh \
+  -Dpackaging=jar \
+  -DpomFile=/Users/parrt/antlr/code/antlr4/runtime/Java/pom.xml \
+  -Dfile=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5.jar \
+  -Dsources=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-sources.jar \
+  -Djavadoc=/Users/parrt/antlr/code/antlr4/dist/antlr4-4.5-javadoc.jar
+```
+
+Before it will appear here:
+
+https://oss.sonatype.org/content/repositories/releases/org/antlr/antlr4/
+
+we must manually go to the sonatype website as described here:
+
+http://central.sonatype.org/pages/releasing-the-deployment.html
+
+It looks like when you do the deploy of the plug-in or these manual sign and deploys, it creates a "bundle" in the staging repositories area:
+
+https://oss.sonatype.org/#stagingRepositories
+
+Mine was the last one because I had just pushed it but it will be something like `organtlr-1-26`. When you think you have the right stuff in there, after being able to push multiple times, you can hit the close button above the list of bundles and it will evaluate things according to the requirements.
+
+If it passes then you can release it by pressing the Release button.
 
 # Manual (non bild.py) install to .m2
 
@@ -244,72 +366,3 @@ $ mvn install:install-file \
 [INFO] Final Memory: 7M/20M
 [INFO] ------------------------------------------------------------------------
 ```
-
-# Old crap
-Good god. I needed a huge number of libraries to get the plug-in to compile but it does compile
-
-I needed maven-3.2.5/*, maven-plugin-annotations-3.4, plexus-build-api-0.0.7.jar, plexus-compiler-api-1.5.3.jar
-
-wow.  okay, by typing mvn compile, I was able to get the tool to build after I set to version 4.3 in all of the poms because that is the only version up at sonatype.
-
-```xml
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>org.antlr</groupId>
-    <artifactId>antlr4-master</artifactId>
-    <version>4.3</version>
-    <packaging>pom</packaging>
-```
-
-this seems to create jars but I'm not sure where.
-
-```bash
-mvn package -Dmaven.test.skip=true
-```
-
-it looks like a created 4.3 jars when in fact they wanted to use the 4.3 from maven central. hmm...
-
-```
-maniac:;33mmaster:~/antlr/code/antlr4 $ -name '*.jar'|grep antlr4
-./antlr4-maven-plugin/target/antlr4-maven-plugin-4.3.jar
-./dist/antlr4-4.5-complete.jar
-./dist/antlr4-4.5.jar
-./out/Annotations/antlr4-annotations-4.3-sources.jar
-./runtime/Java/target/antlr4-runtime-4.3.jar
-./runtime/JavaAnnotations/target/antlr4-annotations-4.3.jar
-./tool/target/antlr4-4.3.jar
-```
-
-ok, mvn install works.  it looks like it creates the appropriate 4.5 jars now that I'm using the correct versions in pom.xml. I have created branch freshen-maven.
-
-Ok, during development you set the version to 4.5-SNAPSHOT and you can keep deploying that all you want to get the latest and greatest to people out on the web. change it to 4.5 when you want to do a full release. Here are the pom.xml files to change:
-
-```bash
-$ find . -name pom.xml
-./antlr4-maven-plugin/pom.xml
-./pom.xml
-./runtime/Java/pom.xml
-./runtime/JavaAnnotations/pom.xml
-./tool/pom.xml
-```
-
-E.g., `version>4.5-SNAPSHOT</version>`
-
-The other thing to keep in mind is that ANTLR needs to build itself in the previous version. at this time only 4.3 is at maven central and so it's easiest just to manually specify that. Look for dependencies like this:
-
-
-```xml
-        <dependency>
-            <groupId>org.antlr</groupId>
-            <artifactId>antlr4-runtime</artifactId>
-            <version>4.3</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.antlr</groupId>
-            <artifactId>antlr4-annotations</artifactId>
-            <version>4.3</version>
-            <scope>compile</scope>
-        </dependency>
-```
-
-$ mvn install -Dmaven.test.skip=true
