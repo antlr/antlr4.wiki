@@ -314,10 +314,10 @@ Adding unit test for the runtime requires the following steps:
 ```
 grammar <grammarName>;
 myset: ('b'|'c') ;
-a: 'a' myset 'd' {} ;
+a: 'a' myset 'd' {<writeln("$myset.stop"))>} ;
 ```
 1. Now, notify the generator of this test. Alter file [tool/test/org/antlr/v4/test/rt/gen/Generator.java](https://github.com/antlr/antlr4/blob/master/tool%2Ftest%2Forg%2Fantlr%2Fv4%2Ftest%2Frt%2Fgen%2FGenerator.java) to add a statement to the appropriate `buildXXX` methods. For example, see the changes to Generator.java in commit [antlr/antlr4/353235c](https://github.com/antlr/antlr4/commit/353235ccf412477b3bd4c728aef1b45203655163). If you add it to directory `ParserErrors`, make sure to add the appropriate statement with input and output pairs etc... to `buildParserErrors()`.
-1. Regenerate all of the unit tests, including the new one.
+1. Regenerate all of the unit tests **for ALL targets**, including the new one.
 ```bash
 cd /tmp/antlr4 # jump to root dir of antlr
 ./bild.py regen_tests
@@ -340,10 +340,6 @@ System.out.println($set.stop);
 writeln(s) ::= <<System.out.println(<s>);>>
 ```
 
-
-## Adding a target X unit test
-
-That works great for the Java target but it does not affect any of the other targets.
 
 # Editing the ANTLR github wiki
 

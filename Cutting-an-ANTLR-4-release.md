@@ -140,6 +140,6 @@ See [Deploying ANTLR mvn artifacts](https://github.com/antlr/antlr4/wiki/Deployi
 
 * Update [Doc main page](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/ANTLR+4+Documentation) and the [getting started](https://theantlrguy.atlassian.net/wiki/display/ANTLR4/Getting+Started+with+ANTLR+v4) page to use the latest version.
 
-* add note about the prerelease to download.html (note).
+* Add note about the prerelease to download.html if this is not a full release. Otherwise update the download page and the navigation bars to say 4.5 release with the date.
 
 ## Update Intellij plug-in
