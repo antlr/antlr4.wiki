@@ -289,6 +289,12 @@ The following artifacts have been staged
 ...
 ```
 
+Now I have it in deploy:
+
+```bash
+./deploy mvn_deploy
+```
+
 
 # Manual (non bild.py) install to .m2
 
