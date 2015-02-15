@@ -1,6 +1,6 @@
-Because ANTLR supports multiple target languages, the unit tests are broken into two groups: the unit tests that test the tool itself (in `antlr4/tool/test`) and the unit tests that test the parser runtimes. To avoid a lot of cut-and-paste, we generate all runtime tests from a set of templates and a [`Generator`]((https://github.com/antlr/antlr4/blob/master/tool%2Ftest%2Forg%2Fantlr%2Fv4%2Ftest%2Frt%2Fgen%2FGenerator.java).
+Because ANTLR supports multiple target languages, the unit tests are broken into two groups: the unit tests that test the tool itself (in `antlr4/tool/test`) and the unit tests that test the parser runtimes. To avoid a lot of cut-and-paste, we generate all runtime tests from a set of templates and a [`Generator`](https://github.com/antlr/antlr4/blob/master/tool%2Ftest%2Forg%2Fantlr%2Fv4%2Ftest%2Frt%2Fgen%2FGenerator.java).
 
-As each target is in its own repository for organizational purposes, you will have to make sure that you have cloned those repositories as shown above in *Making tool and runtime jars*. Here are the directories that list all of the generated unit tests:
+As each target is in its own repository for organizational purposes, you will have to make sure that you have cloned those repositories as shown in [Making tool and runtime jars](https://github.com/antlr/antlr4/wiki/How-to-build-ANTLR-itself). Here are the directories that list all of the generated unit tests:
 
 ```bash
 antlr4/tool/test/org/antlr/v4/test/rt/java
@@ -14,16 +14,16 @@ antlr4-javascript/tool/test/org/antlr/v4/test/rt/js/node
 antlr4-javascript/tool/test/org/antlr/v4/test/rt/js/safari
 ```
 
-# Generating parse-time tests
+## Generating parse-time tests
 
 `antlr4/tool/test/org/antlr/v4/test/rt/gen/grammars`
 
 
-# Adding an ANTLR tool unit test
+## Adding an ANTLR tool unit test
 
 Just go into the appropriate Java test class in dir `antlr4/tool/test/org/antlr/v4/test/tool` an add your unit test.
 
-# Adding a Java runtime unit test
+## Adding a Java runtime unit test
 
 Adding unit test for the runtime requires the following steps:
 
@@ -41,7 +41,7 @@ cd /tmp/antlr4 # jump to root dir of antlr
 ```
 For example, regeneration will add a new test method to `TestParserErrors.java` for the unit test example discussed in the section.
 
-# Cross-language actions embedded within grammars
+## Cross-language actions embedded within grammars
 
 ```
 System.out.println($set.stop);
