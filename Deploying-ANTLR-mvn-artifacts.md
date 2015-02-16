@@ -100,8 +100,10 @@ $ vi settings.xml
 Then, just run
 
 ```bash
-./bild.py deploy
+./deploy.py mvn_snapshot
 ```
+
+optionally with `-debug`.
 
 which will ensure that everything is built and push all of the appropriate jars to the snapshot area of maven central. This of course assumes that your version has `-SNAPSHOT` as a suffix.
 
