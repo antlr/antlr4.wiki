@@ -36,7 +36,7 @@ target clean
 bild succeeded
 ```
 
-Compiling the source code is easy:
+Compiling the source code is easy (but note that compile will fail until you download the target repos—see below):
 
 ```bash
 /tmp/antlr4 $ ./bild.py compile
@@ -91,7 +91,7 @@ cd /tmp
 git clone git@github.com:antlr/antlr4-csharp.git
 git clone git@github.com:antlr/antlr4-javascript.git
 git clone git@github.com:antlr/antlr4-python2.git
-git clone git@github.com:com/antlr/antlr4-python3.git
+git clone git@github.com:antlr/antlr4-python3.git
 ```
 
 Then go back into the `antlr4` where the build script is and try to make a jar to see if everything is working.
