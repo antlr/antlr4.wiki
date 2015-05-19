@@ -88,6 +88,7 @@ You can run the following commands:
 
 ```bash
 cd /tmp
+git clone https://github.com/antlr/antlr4.git
 git clone git@github.com:antlr/antlr4-csharp.git
 git clone git@github.com:antlr/antlr4-javascript.git
 git clone git@github.com:antlr/antlr4-python2.git
