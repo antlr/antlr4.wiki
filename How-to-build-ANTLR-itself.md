@@ -38,7 +38,9 @@ git clone https://github.com/antlr/antlr4-python3.git
 
 # Compiling
 
-First, let's make sure everything is clean just out of habit:
+First, make sure you have java installed. Type `java` on command line and it should launch. If not, install Java.
+
+Now, let's make sure everything is clean just out of habit:
 
 ```bash
 /tmp $ cd antlr4
