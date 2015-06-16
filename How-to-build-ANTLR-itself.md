@@ -141,7 +141,14 @@ You'll see that it builds the complete jar twice. ANTLR 4.5 has an ANTLR 4 gramm
 
 # Testing tool and targets
 
-In order to perform the tests, make sure that you have all of the targets per the previous section. Then, launched the tests of all targets with:
+In order to perform the tests, make sure that you have all of the targets per the previous section. Also you will need `mono` and `nodejs; on OS X:
+
+```bash
+$ brew install mono
+$ brew install node
+```
+
+Then, launch the tests of all targets with:
 
 ```bash
 ./bild.py tests
