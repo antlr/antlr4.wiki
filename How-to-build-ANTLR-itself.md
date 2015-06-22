@@ -47,6 +47,17 @@ cd antlr4-python2; git pull origin master; cd ..
 cd antlr4-python3; git pull origin master; cd ..
 ```
 
+also useful:
+
+```bash
+cd /tmp
+cd antlr4; git commit -a -m 'msg'; git push origin master; cd ..
+cd antlr4-csharp; git commit -a -m 'msg'; git push origin master; cd ..
+cd antlr4-javascript; git commit -a -m 'msg'; git push origin master; cd ..
+cd antlr4-python2; git commit -a -m 'msg'; git push origin master; cd ..
+cd antlr4-python3; git commit -a -m 'msg'; git push origin master; cd ..
+```
+
 # Compiling
 
 First, make sure you have java installed. Type `java` on command line and it should launch. If not, install Java.
