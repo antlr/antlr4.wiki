@@ -29,11 +29,22 @@ Really though you'll need all the targets to build jars etc...
 
 ```bash
 cd /tmp
-git clone https://github.com/antlr/antlr4.git
-git clone https://github.com/antlr/antlr4-csharp.git
-git clone https://github.com/antlr/antlr4-javascript.git
-git clone https://github.com/antlr/antlr4-python2.git
-git clone https://github.com/antlr/antlr4-python3.git
+git clone git@github.com:antlr/antlr4.git
+git clone git@github.com:antlr/antlr4-csharp.git
+git clone git@github.com:antlr/antlr4-javascript.git
+git clone git@github.com:antlr/antlr4-python2.git
+git clone git@github.com:antlr/antlr4-python3.git
+```
+
+# Freshen repos
+
+```bash
+cd /tmp
+cd antlr4; git pull origin master; cd ..
+cd antlr4-csharp; git pull origin master; cd ..
+cd antlr4-javascript; git pull origin master; cd ..
+cd antlr4-python2; git pull origin master; cd ..
+cd antlr4-python3; git pull origin master; cd ..
 ```
 
 # Compiling
