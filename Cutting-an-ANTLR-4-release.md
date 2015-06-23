@@ -20,35 +20,20 @@ Edit the repository looking for 4.5 or whatever and update it. The version will 
  * tool/pom.xml
  * ../antlr4-python2/setup.py
  * ../antlr4-python2/src/antlr4/Recognizer.py
+ * ../antlr4-python2/tool/src/org/antlr/v4/codegen/Python2Target.java
  * ../antlr4-python3/setup.py
  * ../antlr4-python3/src/antlr4/Recognizer.py
- * ../antlr4-python3/tool/resources/org/antlr/v4/tool/templates/codegen/Python3/Python3.stg
  * ../antlr4-python3/tool/src/org/antlr/v4/codegen/Python3Target.java
  * ../antlr4-csharp/runtime/CSharp/Antlr4.Runtime/Properties/AssemblyInfo.cs
  * ../antlr4-csharp/tool/src/org/antlr/v4/codegen/CSharpTarget.java
- * ../antlr4-javascript/
+ * ../antlr4-javascript/src/antlr4/package.json
+ * ../antlr4-javascript/src/antlr4/Recognizer.js
+ * ../antlr4-javascript/tool/src/org/antlr/v4/codegen/JavaScriptTarget.java
 
 Here is a simple script to display any line from the critical files with `4.5` in it:
 
 ```bash
-for f in antlr4-maven-plugin/pom.xml \
-        bild.py \
-        runtime/Java/pom.xml \
-        runtime/Java/src/org/antlr/v4/runtime/RuntimeMetaData.java \
-        tool/pom.xml \
-        ../antlr4-python2/setup.py \
-        ../antlr4-python2/src/antlr4/Recognizer.py \
-        ../antlr4-python3/setup.py \
-        ../antlr4-python3/src/antlr4/Recognizer.py \
-        ../antlr4-python3/tool/resources/org/antlr/v4/tool/templates/codegen/Python3/Python3.stg \
-        ../antlr4-python3/tool/src/org/antlr/v4/codegen/Python3Target.java \
-        ../antlr4-csharp/runtime/CSharp/Antlr4.Runtime/Properties/AssemblyInfo.cs \
-        ../antlr4-csharp/tool/src/org/antlr/v4/codegen/CSharpTarget.java \
-        ../antlr4-javascript/
-do
-        echo "----------" $f "----------"
-        grep '4\.5' $f
-done
+find antlr4* -type f -exec grep -l '4\.5' {} \;
 ```
 
 Commit to repository.
