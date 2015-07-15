@@ -18,6 +18,17 @@ and on the left click "Staging Repositories". You click the staging repo and clo
 
 http://repo1.maven.org/maven2/org/antlr/antlr4-runtime/
 
+## Targets
+
+### JavaScript
+
+```bash
+cd runtime/JavaScript/src
+zip -r /tmp/antlr-javascript-runtime-4.5.1.zip antlr4
+cp /tmp/antlr-javascript-runtime-4.5.1.zip ~/antlr/sites/website-antlr4/download
+# git add, commit, push
+```
+
 ## OLD STUFF
 
 * create a release candidate tag 4.x-rc-1 or full 4.5 tag
