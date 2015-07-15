@@ -1,5 +1,25 @@
 # Cutting an ANTLR Release
 
+**This pages out of date as we have moved back to a maven release mechanism**
+
+## Maven release
+
+```bash
+mvn deploy -DskipTests
+mvn release:prepare
+mvn release:perform
+```
+
+Now, go here:
+
+https://oss.sonatype.org/#welcome
+
+and on the left click "Staging Repositories". You click the staging repo and close it, then you refresh, click it and release it. It's done when you see it here:
+
+http://repo1.maven.org/maven2/org/antlr/antlr4-runtime/
+
+## OLD STUFF
+
 * create a release candidate tag 4.x-rc-1 or full 4.5 tag
 ```bash
 git tag -a 4.5 -m 'ANTLR final release 4.5'
