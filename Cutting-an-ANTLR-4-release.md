@@ -108,8 +108,10 @@ cd ~/antlr/code/antlr4
 cd ~/antlr/sites/website-antlr4/api
 git checkout gh-pages
 git pull origin gh-pages
-jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-complete-javadoc.jar
-jar xvf ~/antlr/code/antlr4/dist/antlr4-4.5-javadoc.jar
+cd Java
+jar xvf ~/.m2/repository/org/antlr/antlr4-runtime/4.5.1/antlr4-runtime-4.5.1-javadoc.jar
+cd ../JavaTool
+jar xvf ~/.m2/repository/org/antlr/antlr4/4.5.1/antlr4-4.5.1-javadoc.jar
 git commit -a -m 'freshen api doc'
 git push origin gh-pages
 ```
