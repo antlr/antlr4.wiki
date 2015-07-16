@@ -30,6 +30,11 @@ git commit -a -m 'add 4.5.1 jars'
 git push origin gh-pages
 ```
 
+Update on site:
+*   download.html
+*   index.html
+*   scripts/topnav.js
+
 ## Targets
 
 ```bash
