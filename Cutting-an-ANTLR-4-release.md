@@ -20,14 +20,51 @@ http://repo1.maven.org/maven2/org/antlr/antlr4-runtime/
 
 ## Targets
 
-### JavaScript
-
 ```bash
 cd runtime/JavaScript/src
 zip -r /tmp/antlr-javascript-runtime-4.5.1.zip antlr4
 cp /tmp/antlr-javascript-runtime-4.5.1.zip ~/antlr/sites/website-antlr4/download
 # git add, commit, push
 ```
+
+```bash
+cd ~/antlr/code/antlr4/runtime/CSharp/runtime/CSharp
+# kill previous ones manually as "xbuild /t:Clean" didn't seem to do it
+rm Antlr4.Runtime/bin/net20/Release/Antlr4.Runtime.dll
+rm Antlr4.Runtime/obj/net20/Release/Antlr4.Runtime.dll
+# build
+xbuild /p:Configuration=Release Antlr4.Runtime/Antlr4.Runtime.mono.csproj
+# zip it up to get a version number on zip filename
+zip --junk-paths /tmp/antlr-csharp-runtime-4.5.1.zip Antlr4.Runtime/bin/net35/Release/Antlr4.Runtime.dll
+cp /tmp/antlr-csharp-runtime-4.5.1.zip ~/antlr/sites/website-antlr4/download
+```
+
+```bash
+pushd ~/antlr/sites/website-antlr4/download
+git add antlr-csharp-runtime-4.5.1.zip
+git add antlr-javascript-runtime-4.5.1.zip
+git commit -a -m 'update C#, JS runtimes'
+git push origin gh-pages
+popd
+```
+
+The Python targets get deployed with deploy.py:
+
+```bash
+cd ~/antlr/code/antlr4/runtime/Python2
+# assume you have ~/.pypirc set up
+python setup.py register -r pypi
+python setup.py sdist bdist_wininst upload -r pypi
+```
+
+```bash
+cd ~/antlr/code/antlr4/runtime/Python3
+# assume you have ~/.pypirc set up
+python setup.py register -r pypi
+python setup.py sdist bdist_wininst upload -r pypi
+```
+
+Add links to the artifacts from download.html
 
 ## OLD STUFF
 
