@@ -18,6 +18,18 @@ and on the left click "Staging Repositories". You click the staging repo and clo
 
 http://repo1.maven.org/maven2/org/antlr/antlr4-runtime/
 
+Copy to antlr site and update download/index.html
+
+```bash
+cp ~/.m2/repository/org/antlr/antlr4-runtime/4.5.1/antlr4-runtime-4.5.1.jar ~/antlr/sites/website-antlr4/download/antlr-runtime-4.5.1.jar
+cp ~/.m2/repository/org/antlr/antlr4/4.5.1/antlr4-4.5.1.jar ~/antlr/sites/website-antlr4/download/antlr-4.5.1-complete.jar
+cd ~/antlr/sites/website-antlr4/download
+git add antlr-4.5.1-complete.jar
+git add antlr-runtime-4.5.1.jar 
+git commit -a -m 'add 4.5.1 jars'
+git push origin gh-pages
+```
+
 ## Targets
 
 ```bash
@@ -65,6 +77,22 @@ python setup.py sdist bdist_wininst upload -r pypi
 ```
 
 Add links to the artifacts from download.html
+
+## Update javadoc for runtime and tool
+
+```bash
+cd ~/antlr/code/antlr4
+./bild.py mkdoc
+cd ~/antlr/sites/website-antlr4/api
+git checkout gh-pages
+git pull origin gh-pages
+cd Java
+jar xvf ~/.m2/repository/org/antlr/antlr4-runtime/4.5.1/antlr4-runtime-4.5.1-javadoc.jar
+cd ../JavaTool
+jar xvf ~/.m2/repository/org/antlr/antlr4/4.5.1/antlr4-4.5.1-javadoc.jar
+git commit -a -m 'freshen api doc'
+git push origin gh-pages
+```
 
 ## OLD STUFF
 
