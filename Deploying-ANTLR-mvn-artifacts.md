@@ -1,3 +1,5 @@
+*out of date. using maven again*.
+
 This page explains how to create maven artifacts and deploy them to maven central. It includes information about creating the maven plug-in as well.
 
 First, here is where I was [granted permission to push](https://issues.sonatype.org/browse/OSSRH-4789).
